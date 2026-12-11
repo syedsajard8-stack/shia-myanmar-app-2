@@ -114,6 +114,8 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
             .setContentIntent(contentIntent)
             .build()
 
-        NotificationManagerCompat.from(context).notify(3100 + prayer.ordinal, notification)
+        runCatching {
+            NotificationManagerCompat.from(context).notify(3100 + prayer.ordinal, notification)
+        }
     }
 }

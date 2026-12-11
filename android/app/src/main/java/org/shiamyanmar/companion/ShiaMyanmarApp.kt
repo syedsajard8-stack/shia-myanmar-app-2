@@ -1,6 +1,10 @@
 package org.shiamyanmar.companion
 
 import android.app.Application
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import org.shiamyanmar.companion.data.local.ShiaMyanmarDatabase
 import org.shiamyanmar.companion.data.location.DeviceLocationProvider
 import org.shiamyanmar.companion.data.notifications.AzanAudioPlayer
@@ -53,9 +57,16 @@ class ShiaMyanmarApp : Application() {
     lateinit var container: AppContainer
         private set
 
+    private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
         container.prayerNotificationScheduler.ensureNotificationChannel()
+        appScope.launch {
+            runCatching {
+                container.prayerTimesRepository.rescheduleNotificationsFromPreferences()
+            }
+        }
     }
 }

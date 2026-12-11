@@ -275,7 +275,9 @@ class JafariPrayerTimeCalculator {
 
         fun computeAsrTime(localHourGuess: Double): Double? {
             val pos = sunPosition(jd0 + localHourGuess / 24.0)
-            val altitudeDeg = acotDeg(config.asrMethod.shadowFactor + tanDeg(abs(clampedLat - pos.declinationDeg)))
+            val zenithDiffDeg = abs(clampedLat - pos.declinationDeg)
+            if (zenithDiffDeg >= 90.0) return null
+            val altitudeDeg = acotDeg(config.asrMethod.shadowFactor + tanDeg(zenithDiffDeg))
             return sunAngleTime(-altitudeDeg, localHourGuess, beforeNoon = false)
         }
 

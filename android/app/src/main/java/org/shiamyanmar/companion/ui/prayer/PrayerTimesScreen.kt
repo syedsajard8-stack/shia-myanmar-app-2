@@ -109,8 +109,8 @@ fun PrayerTimesScreen(
 
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
-    ) { _ ->
-        viewModel.setNotificationsEnabled(true)
+    ) { granted ->
+        viewModel.setNotificationsEnabled(granted)
     }
 
     LaunchedEffect(Unit) {

@@ -278,4 +278,45 @@ class JafariPrayerTimeCalculatorTest {
         assertEquals(PrayerAvailabilityStatus.UNAVAILABLE_GPS_PERMISSION, unavailable.availabilityStatus)
         assertTrue(unavailable.entries.all { it.formattedTime == null })
     }
+
+    @Test
+    fun arcticCircleWinter_returnsNullAsrWhenSunBelowGeometricHorizon_andDhuhrOffsetShiftsExactMinutes() {
+        val arcticCircleTown = PrayerLocation(
+            id = "bodoe_no",
+            name = "Bodø",
+            country = "Norway",
+            latitude = 67.0,
+            longitude = 14.4,
+            timeZoneId = "Europe/Oslo"
+        )
+        val winterSchedule = calculator.calculateDay(
+            date = CivilDate(2025, 12, 21),
+            location = arcticCircleTown,
+            config = PrayerCalculationConfig(),
+            nowEpochMillis = epochAt(2025, 12, 21, 10, 0, arcticCircleTown.timeZoneId)
+        )
+        assertEquals(PrayerAvailabilityStatus.AVAILABLE, winterSchedule.availabilityStatus)
+        val winterMap = winterSchedule.entries.associateBy { it.prayer }
+        assertNotNull(winterMap[PrayerName.SUNRISE]?.formattedTime)
+        assertNotNull(winterMap[PrayerName.DHUHR]?.formattedTime)
+        assertNull(winterMap[PrayerName.ASR]?.formattedTime)
+
+        val yangon = CityCatalog.findById("yangon_mm")
+        val baseYangon = calculator.calculateDay(
+            date = CivilDate(2025, 3, 15),
+            location = yangon,
+            config = PrayerCalculationConfig(dhuhrOffsetMinutes = 0),
+            nowEpochMillis = epochAt(2025, 3, 15, 10, 0, yangon.timeZoneId)
+        )
+        val shiftedYangon = calculator.calculateDay(
+            date = CivilDate(2025, 3, 15),
+            location = yangon,
+            config = PrayerCalculationConfig(dhuhrOffsetMinutes = 5),
+            nowEpochMillis = epochAt(2025, 3, 15, 10, 0, yangon.timeZoneId)
+        )
+        val baseDhuhr = baseYangon.entries.first { it.prayer == PrayerName.DHUHR }.epochMillis!!
+        val shiftedDhuhr = shiftedYangon.entries.first { it.prayer == PrayerName.DHUHR }.epochMillis!!
+        assertEquals(5 * 60_000L, shiftedDhuhr - baseDhuhr)
+        assertEquals("23:42", baseYangon.jafariMidnightFormatted)
+    }
 }

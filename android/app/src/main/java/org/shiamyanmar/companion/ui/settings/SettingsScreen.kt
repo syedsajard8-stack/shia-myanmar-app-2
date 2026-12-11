@@ -61,8 +61,8 @@ fun SettingsScreen(
 
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
-    ) { _ ->
-        viewModel.setNotificationsEnabled(true)
+    ) { granted ->
+        viewModel.setNotificationsEnabled(granted)
     }
 
     Scaffold(

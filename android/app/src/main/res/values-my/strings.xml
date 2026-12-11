@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SHIA MYANMAR</string>
+    <string name="app_subtitle">အစ္စလာမ့် ဒစ်ဂျစ်တယ် အဖော်မွန်</string>
+    <string name="version_label">ဗားရှင်း ၁.၀ • အခြေခံတည်ဆောက်မှု</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">ပင်မ</string>
+    <string name="nav_calendar">ပြက္ခဒိန်</string>
+    <string name="nav_quran">ကုရ်အာန်</string>
+    <string name="nav_mafatih">မဖာတီဟ်</string>
+    <string name="nav_settings">ဆက်တင်</string>
+
+    <!-- Modules -->
+    <string name="module_calendar">အစ္စလာမ့် ပြက္ခဒိန်</string>
+    <string name="module_prayer">ဝတ်ပြုချိန်များ</string>
+    <string name="module_qibla">ကိဗ်လာ အိမ်မြှောင်</string>
+    <string name="module_quran">မြတ်ကုရ်အာန်</string>
+    <string name="module_mafatih">မဖာတီဟ် အလ်-ဂျီနာန်</string>
+
+    <!-- Home Dashboard -->
+    <string name="demo_banner_title">အခြေခံ မြင်ကွင်း (နမူနာ)</string>
+    <string name="demo_banner_body">ဤသည်မှာ စမ်းသပ်ပြသထားသော အချက်အလက်များသာ ဖြစ်ပါသည်။ အစစ်အမှန် ဂျအ်ဖရီ တွက်ချက်မှုနှင့် အာရုံခံစနစ်များကို ဒုတိယအဆင့်တွင် ထည့်သွင်းပါမည်။</string>
+    <string name="quick_access_title">အဓိက ကဏ္ဍများ</string>
+    <string name="today_prayers_title">ယနေ့ ဝတ်ပြုချိန် အကျဉ်းချုပ် (နမူနာ)</string>
+    <string name="next_prayer_label">နောက်လာမည့် ဝတ်ပြုချိန် (နမူနာ)</string>
+    <string name="location_sample">ရန်ကုန်၊ မြန်မာ (နမူနာ)</string>
+    <string name="sample_gregorian_date">နမူနာ ဂရီဂိုရီယန် ရက်စွဲ</string>
+    <string name="sample_hijri_date">နမူနာ ဟီဂျရီ ရက်စွဲ (တွက်ချက်မှု မစတင်သေးပါ)</string>
+    <string name="prayer_fajr">ဖဂျရ်</string>
+    <string name="prayer_sunrise">နေထွက်</string>
+    <string name="prayer_dhuhr">ဇိုဟိုရ်</string>
+    <string name="prayer_asr">အဆွရ်</string>
+    <string name="prayer_maghrib">မဂ်ရိဗ်</string>
+    <string name="prayer_isha">အိရှာ</string>
+
+    <!-- Calendar Module -->
+    <string name="calendar_desc">ဂရီဂိုရီယန်နှင့် ဟီဂျရီ ပြက္ခဒိန် နှစ်မျိုးလုံး၊ အစ္စလာမ့် နေ့ထူးနေ့မြတ်များနှင့် ဟီဂျရီ ရက်ညှိနှိုင်းမှု။</string>
+    <string name="calendar_hijri_view">ဟီဂျရီ ပြက္ခဒိန်</string>
+    <string name="calendar_gregorian_view">ဂရီဂိုရီယန် ပြက္ခဒိန်</string>
+    <string name="calendar_hijri_shell_title">ဟီဂျရီ ပြက္ခဒိန် ဇယားကွက် (အခြေခံ)</string>
+    <string name="calendar_gregorian_shell_title">ဂရီဂိုရီယန် ပြက္ခဒိန် ဇယားကွက် (အခြေခံ)</string>
+    <string name="calendar_shell_body">လအလိုက် ရွှေ့ပြောင်းမှု၊ နေ့စဉ် အသေးစိတ်၊ ရှီအာ အထိမ်းအမှတ်နေ့များနှင့် ဟီဂျရီ ချိန်ညှိမှု (%1$dd) ကို ဤနေရာတွင် ချိတ်ဆက်ပါမည်။</string>
+
+    <!-- Prayer & Qibla Modules -->
+    <string name="prayer_desc">GPS နှင့် မြို့ရွေးချယ်မှုပါဝင်သော ဂျအ်ဖရီ ရှီအာ ဝတ်ပြုချိန် တွက်ချက်မှုနှင့် အဇာန် အသိပေးချက်။</string>
+    <string name="prayer_method_pending">ဂျအ်ဖရီ (လီဗာ အင်စတီကျု၊ ကွမ်း) — တွက်ချက်မှု မစတင်သေးပါ</string>
+    <string name="qibla_desc">စက်ပစ္စည်း အာရုံခံ ကိဗ်လာ အိမ်မြှောင်၊ ကအ်ဗာ ဦးတည်ချက်နှင့် ချိန်ညှိမှု လမ်းညွှန်။</string>
+
+    <!-- Quran Module -->
+    <string name="quran_desc">စူရာဟ် ၁၁၄ ပုဒ်လုံး၊ အာရဗီ မူရင်းကျမ်းစာ၊ မြန်မာနှင့် အင်္ဂလိပ် ဘာသာပြန်များနှင့် အော့ဖ်လိုင်း ဖတ်ရှုမှု။</string>
+    <string name="quran_font_preview_label">အာရဗီ စာလုံးအရွယ်အစား နမူနာ: %1$dsp</string>
+    <string name="quran_dataset_note">စိစစ်ပြီး စူရာဟ် ၁၁၄ ပုဒ် အာရဗီ မူရင်းကျမ်းစာနှင့် မြန်မာ/အင်္ဂလိပ် ဘာသာပြန်များကို Room ဒေတာဘေ့စ်သို့ ထည့်သွင်းပါမည်။</string>
+    <string name="quran_index_title">စူရာဟ် ၁၁၄ ပုဒ်နှင့် အာယသ် အညွှန်း</string>
+    <string name="quran_index_subtitle">အော့ဖ်လိုင်း Room အညွှန်းနှင့် အာယသ် ရှာဖွေမှုစနစ်</string>
+    <string name="quran_search_title">ရှာဖွေမှုနှင့် ဖတ်ရှုမှု မှတ်တမ်း</string>
+    <string name="quran_search_subtitle">Room ရှာဖွေမှု၊ စာညှပ်များနှင့် နောက်ဆုံးဖတ်ရှုသည့်နေရာ မှတ်သားမှု</string>
+    <string name="quran_bookmarks_title">သိမ်းဆည်းထားသော စာညှပ်များ</string>
+    <string name="quran_bookmarks_subtitle">Room BookmarkDao ဖြင့် စက်ထဲတွင် သိမ်းဆည်းထားသည်</string>
+
+    <!-- Mafatih Module -->
+    <string name="mafatih_desc">မဖာတီဟ် အလ်-ဂျီနာန် မှ နေ့စဉ် ဒိုအာများ၊ ဇီယာရသ်နှင့် လစဉ် အအ်မာလ်များ။</string>
+    <string name="mafatih_cat_daily_title">နေ့စဉ် ဒိုအာများ</string>
+    <string name="mafatih_cat_daily_subtitle">ရက်သတ္တပတ်နေ့ရက်အလိုက်နှင့် ဝတ်ပြုအပြီး ဒိုအာများ</string>
+    <string name="mafatih_cat_ziyarat_title">ဇီယာရသ်များ</string>
+    <string name="mafatih_cat_ziyarat_subtitle">တမန်တော်မြတ်နှင့် အဟ်လေဘိုက်သ် များထံ နှုတ်ခွန်းဆက်သခြင်း</string>
+    <string name="mafatih_cat_monthly_title">လစဉ် အအ်မာလ်များ</string>
+    <string name="mafatih_cat_monthly_subtitle">ဟီဂျရီ လအလိုက် ကျင့်ကြံအားထုတ်ဖွယ်ရာများ</string>
+    <string name="mafatih_cat_occasions_title">အထူးနေ့မြတ်များ</string>
+    <string name="mafatih_cat_occasions_subtitle">လိုင်လာသွလ်ကဒ်ရ်၊ အာရှူရာ၊ အီဒ် အလ်-ဂဒီးရ်နှင့် ရှအ်ဗာန်</string>
+    <string name="mafatih_cat_recommended_title">အကြံပြု ဒိုအာများ</string>
+    <string name="mafatih_cat_recommended_subtitle">ဒိုအာ ကုမိုင်းလ်၊ ဒိုအာ သဝတ်စုလ်၊ ဇီယာရသ် အာရှူရာ</string>
+
+    <string name="pending_phase2_notice">ဤကဏ္ဍ၏ အခြေခံတည်ဆောက်မှု ပြီးစီးပါပြီ။ အစစ်အမှန် တွက်ချက်မှုစနစ်နှင့် စိစစ်ပြီး ကျမ်းစာအချက်အလက်များကို နောက်အဆင့်တွင် ထည့်သွင်းပါမည်။</string>
+
+    <!-- Settings -->
+    <string name="settings_title">ဆက်တင်များ</string>
+    <string name="settings_language">အသုံးပြုမည့် ဘာသာစကား</string>
+    <string name="settings_location">တည်နေရာ ရွေးချယ်မှု</string>
+    <string name="settings_prayer_calc">ဝတ်ပြုချိန် တွက်ချက်နည်း (ဂျအ်ဖရီ)</string>
+    <string name="settings_prayer_calc_sub">ဂျအ်ဖရီ (လီဗာ အင်စတီကျု၊ ကွမ်း) — ဒုတိယအဆင့်တွင် စီစဉ်ပါမည်</string>
+    <string name="settings_hijri_adjust">ဟီဂျရီ ရက်စွဲ ချိန်ညှိမှု</string>
+    <string name="settings_notifications">ဝတ်ပြုချိန် အသိပေးချက်များ</string>
+    <string name="settings_arabic_font">အာရဗီ စာလုံးအရွယ်အစား</string>
+    <string name="settings_theme">အရောင်အသွေး ပုံစံ</string>
+    <string name="settings_about">အက်ပ်အကြောင်း</string>
+    <string name="settings_privacy">ကိုယ်ရေးအချက်အလက် မူဝါဒ</string>
+    <string name="settings_privacy_sub">အော့ဖ်လိုင်း ဦးစားပေး သိမ်းဆည်းမှု၊ တည်နေရာကို စက်ထဲတွင်သာ ထားရှိသည်</string>
+    <string name="theme_system">စနစ်အတိုင်း</string>
+    <string name="theme_light">အလင်း</string>
+    <string name="theme_dark">အမှောင်</string>
+    <string name="back_action">နောက်သို့</string>
+</resources>

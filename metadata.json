@@ -1,0 +1,6 @@
+{
+  "name": "SHIA MYANMAR — Islamic Digital Companion",
+  "description": "Native Android Kotlin & Jetpack Compose foundation and interactive companion for Shia Muslims in Myanmar and worldwide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

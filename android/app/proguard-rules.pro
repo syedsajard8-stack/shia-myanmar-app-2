@@ -1,0 +1,1 @@
+-keep class org.shiamyanmar.companion.data.local.entity.** { *; }

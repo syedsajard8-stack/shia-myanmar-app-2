@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">شيعة ميانمار</string>
+    <string name="app_subtitle">الرفيق الرقمي الإسلامي</string>
+    <string name="version_label">الإصدار ١.٠ • البنية الأساسية</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_calendar">التقويم</string>
+    <string name="nav_quran">القرآن</string>
+    <string name="nav_mafatih">المفاتيح</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Modules -->
+    <string name="module_calendar">التقويم الإسلامي</string>
+    <string name="module_prayer">أوقات الصلاة</string>
+    <string name="module_qibla">بوصلة القبلة</string>
+    <string name="module_quran">القرآن الكريم</string>
+    <string name="module_mafatih">مفاتيح الجنان</string>
+
+    <!-- Home Dashboard -->
+    <string name="demo_banner_title">معاينة البنية الأساسية</string>
+    <string name="demo_banner_body">بيانات تجريبية توضيحية فقط. سيتم دمج الحسابات الفلكية الجعفرية الحقيقية والمستشعرات والنصوص الموثقة في المرحلة الثانية.</string>
+    <string name="quick_access_title">الأقسام الرئيسية</string>
+    <string name="today_prayers_title">ملخص صلوات اليوم (نموذج)</string>
+    <string name="next_prayer_label">الصلاة القادمة (نموذج)</string>
+    <string name="location_sample">يانغون، ميانمار (نموذج)</string>
+    <string name="sample_gregorian_date">التاريخ الميلادي (نموذج)</string>
+    <string name="sample_hijri_date">التاريخ الهجري (بانتظار المحرك)</string>
+    <string name="prayer_fajr">الفجر</string>
+    <string name="prayer_sunrise">الشروق</string>
+    <string name="prayer_dhuhr">الظهر</string>
+    <string name="prayer_asr">العصر</string>
+    <string name="prayer_maghrib">المغرب</string>
+    <string name="prayer_isha">العشاء</string>
+
+    <!-- Calendar Module -->
+    <string name="calendar_desc">عرض التقويمين الميلادي والهجري مع المناسبات الإسلامية وإمكانية تعديل التاريخ الهجري.</string>
+    <string name="calendar_hijri_view">التقويم الهجري</string>
+    <string name="calendar_gregorian_view">التقويم الميلادي</string>
+    <string name="calendar_hijri_shell_title">واجهة شبكة التقويم الهجري</string>
+    <string name="calendar_gregorian_shell_title">واجهة شبكة التقويم الميلادي</string>
+    <string name="calendar_shell_body">يتم هنا ربط التنقل بين الأشهر وتفاصيل الأيام والمناسبات الشيعية وتعديل الهجري (%1$d يوم).</string>
+
+    <!-- Prayer & Qibla Modules -->
+    <string name="prayer_desc">حساب أوقات الصلاة على المذهب الجعفري مع تحديد الموقع وتنبيهات الأذان.</string>
+    <string name="prayer_method_pending">المذهب الجعفري (معهد لواء قم) — بانتظار المحرك</string>
+    <string name="qibla_desc">بوصلة القبلة عبر مستشعرات الجهاز مع اتجاه الكعبة وإرشادات المعايرة.</string>
+
+    <!-- Quran Module -->
+    <string name="quran_desc">١١٤ سورة بالنص القرآني العثماني والترجمة البورمية والإنجليزية والقراءة دون اتصال.</string>
+    <string name="quran_font_preview_label">معاينة الخط العربي: %1$dsp</string>
+    <string name="quran_dataset_note">سيتم استيراد المصحف العثماني الموثق (١١٤ سورة) والترجمتين البورمية والإنجليزية إلى قاعدة بيانات Room.</string>
+    <string name="quran_index_title">فهرس ١١٤ سورة والآيات</string>
+    <string name="quran_index_subtitle">فهرس محلي عبر Room للانتقال السريع للآيات</string>
+    <string name="quran_search_title">البحث وتقدم القراءة</string>
+    <string name="quran_search_subtitle">البحث في Room والإشارات المرجعية وتتبع آخر قراءة</string>
+    <string name="quran_bookmarks_title">الإشارات المرجعية المحفوظة</string>
+    <string name="quran_bookmarks_subtitle">محفوظة محلياً عبر Room BookmarkDao</string>
+
+    <!-- Mafatih Module -->
+    <string name="mafatih_desc">الأدعية اليومية والزيارات وأعمال الشهور والمناسبات من مفاتيح الجنان.</string>
+    <string name="mafatih_cat_daily_title">الأدعية اليومية</string>
+    <string name="mafatih_cat_daily_subtitle">أدعية أيام الأسبوع وتعقيبات الصلوات</string>
+    <string name="mafatih_cat_ziyarat_title">الزيارات</string>
+    <string name="mafatih_cat_ziyarat_subtitle">زيارات النبي وأهل البيت عليهم السلام</string>
+    <string name="mafatih_cat_monthly_title">أعمال الشهور</string>
+    <string name="mafatih_cat_monthly_subtitle">الأعمال المستحبة حسب الشهور الهجرية</string>
+    <string name="mafatih_cat_occasions_title">المناسبات الإسلامية</string>
+    <string name="mafatih_cat_occasions_subtitle">ليالي القدر وعاشوراء وعيد الغدير وشعبان</string>
+    <string name="mafatih_cat_recommended_title">الأدعية المأثورة</string>
+    <string name="mafatih_cat_recommended_subtitle">دعاء كميل ودعاء التوسل وزيارة عاشوراء ودعاء العهد</string>
+
+    <string name="pending_phase2_notice">تم إعداد واجهة القسم الأساسية. سيتم ربط محرك الحسابات الموثق وقواعد البيانات المعتمدة في المرحلة القادمة.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_language">لغة الواجهة</string>
+    <string name="settings_location">تفضيلات الموقع</string>
+    <string name="settings_prayer_calc">حساب أوقات الصلاة (جعفري)</string>
+    <string name="settings_prayer_calc_sub">المذهب الجعفري (معهد لواء قم) — إعدادات المرحلة الثانية</string>
+    <string name="settings_hijri_adjust">تعديل التاريخ الهجري</string>
+    <string name="settings_notifications">تنبيهات الصلاة</string>
+    <string name="settings_arabic_font">حجم الخط العربي</string>
+    <string name="settings_theme">مظهر التطبيق</string>
+    <string name="settings_about">حول التطبيق</string>
+    <string name="settings_privacy">معلومات الخصوصية</string>
+    <string name="settings_privacy_sub">تخزين محلي دون اتصال؛ الموقع يبقى على الجهاز فقط</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="back_action">رجوع</string>
+</resources>

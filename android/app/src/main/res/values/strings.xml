@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SHIA MYANMAR</string>
+    <string name="app_subtitle">Islamic Digital Companion</string>
+    <string name="version_label">Version 1.0 • Foundation</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_quran">Quran</string>
+    <string name="nav_mafatih">Mafatih</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Modules -->
+    <string name="module_calendar">Islamic Calendar</string>
+    <string name="module_prayer">Prayer Times</string>
+    <string name="module_qibla">Qibla Compass</string>
+    <string name="module_quran">Holy Quran</string>
+    <string name="module_mafatih">Mafatih al-Jinan</string>
+
+    <!-- Home Dashboard -->
+    <string name="demo_banner_title">Foundation Preview</string>
+    <string name="demo_banner_body">Sample labels only. Live Jafari calculation, compass sensors, and verified religious datasets are scheduled for Phase 2.</string>
+    <string name="quick_access_title">Core Modules</string>
+    <string name="today_prayers_title">Today\'s Prayer Summary (Sample)</string>
+    <string name="next_prayer_label">Next Prayer (Sample)</string>
+    <string name="location_sample">Yangon, Myanmar (Sample)</string>
+    <string name="sample_gregorian_date">Sample Gregorian Date</string>
+    <string name="sample_hijri_date">Sample Hijri Date (Pending Engine)</string>
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Sunrise</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+
+    <!-- Calendar Module -->
+    <string name="calendar_desc">Dual Gregorian &amp; Hijri month view with Islamic occasions and Hijri adjustment.</string>
+    <string name="calendar_hijri_view">Hijri View</string>
+    <string name="calendar_gregorian_view">Gregorian View</string>
+    <string name="calendar_hijri_shell_title">Hijri Calendar Grid Shell</string>
+    <string name="calendar_gregorian_shell_title">Gregorian Calendar Grid Shell</string>
+    <string name="calendar_shell_body">Month navigation, daily details, Shia religious commemorations, and Hijri adjustment (%1$dd) connect here.</string>
+
+    <!-- Prayer & Qibla Modules -->
+    <string name="prayer_desc">Jafari Shia prayer times with GPS/city fallback, timezone handling, and Azan alerts.</string>
+    <string name="prayer_method_pending">Jafari (Leva Institute, Qum) — Pending Engine</string>
+    <string name="qibla_desc">Device magnetometer compass with Kaaba bearing, calibration guide, and permission checks.</string>
+
+    <!-- Quran Module -->
+    <string name="quran_desc">114 Surahs with verified Uthmani Arabic text, Burmese &amp; English translations, and offline audio architecture.</string>
+    <string name="quran_font_preview_label">Arabic Font Preview: %1$dsp</string>
+    <string name="quran_dataset_note">Verified 114-Surah Uthmani dataset + Burmese &amp; English translations will be imported into Room database.</string>
+    <string name="quran_index_title">114 Surahs &amp; Ayah Index</string>
+    <string name="quran_index_subtitle">Offline Room index &amp; Ayah jump architecture</string>
+    <string name="quran_search_title">Search &amp; Reading Progress</string>
+    <string name="quran_search_subtitle">Room search, bookmarks, and last-read tracking</string>
+    <string name="quran_bookmarks_title">Saved Bookmarks</string>
+    <string name="quran_bookmarks_subtitle">Stored locally via Room BookmarkDao</string>
+
+    <!-- Mafatih Module -->
+    <string name="mafatih_desc">Structured Daily Duas, Ziyarat, Monthly A\'mal, and special occasions from Mafatih al-Jinan.</string>
+    <string name="mafatih_cat_daily_title">Daily Duas</string>
+    <string name="mafatih_cat_daily_subtitle">Supplications for days of the week and after prayers</string>
+    <string name="mafatih_cat_ziyarat_title">Ziyarat</string>
+    <string name="mafatih_cat_ziyarat_subtitle">Authenticated salutations to the Prophet and Ahl al-Bayt</string>
+    <string name="mafatih_cat_monthly_title">Monthly A\'mal</string>
+    <string name="mafatih_cat_monthly_subtitle">Recommended devotions by Hijri lunar month</string>
+    <string name="mafatih_cat_occasions_title">Special Islamic Occasions</string>
+    <string name="mafatih_cat_occasions_subtitle">Laylat al-Qadr, Ashura, Eid al-Ghadir, and Shaban</string>
+    <string name="mafatih_cat_recommended_title">Recommended Supplications</string>
+    <string name="mafatih_cat_recommended_subtitle">Dua Kumayl, Dua Tawassul, Ziyarat Ashura, Dua al-Ahd</string>
+
+    <string name="pending_phase2_notice">Module foundation ready. Authentic calculation engines and verified datasets will be integrated in the next development phase.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Interface Language</string>
+    <string name="settings_location">Location Preferences</string>
+    <string name="settings_prayer_calc">Prayer Calculation (Jafari)</string>
+    <string name="settings_prayer_calc_sub">Jafari (Leva Institute, Qum) — Phase 2 configuration</string>
+    <string name="settings_hijri_adjust">Hijri Date Adjustment</string>
+    <string name="settings_notifications">Prayer Notifications</string>
+    <string name="settings_arabic_font">Arabic Font Size</string>
+    <string name="settings_theme">Theme Preference</string>
+    <string name="settings_about">About Application</string>
+    <string name="settings_privacy">Privacy Information</string>
+    <string name="settings_privacy_sub">Offline-first storage; location stays strictly on-device</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="back_action">Back</string>
+</resources>

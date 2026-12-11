@@ -90,4 +90,64 @@
     <string name="theme_light">အလင်း</string>
     <string name="theme_dark">အမှောင်</string>
     <string name="back_action">နောက်သို့</string>
+
+    <!-- Phase 2.1: Jafari Prayer Times Engine -->
+    <string name="home_banner_title">ဂျအ်ဖရီ ဝတ်ပြုချိန် တွက်ချက်မှုစနစ်</string>
+    <string name="home_banner_body">ဝတ်ပြုချိန်နှင့် နောက်လာမည့်အချိန် ရေတွက်မှုကို ဂျအ်ဖရီ နက္ခတ္တနည်းဖြင့် အော့ဖ်လိုင်းတွက်ချက်ထားပါသည်။ ပြက္ခဒိန်၊ ကိဗ်လာနှင့် ကျမ်းစာများကို ဆက်လက်ထည့်သွင်းပါမည်။</string>
+    <string name="today_prayers_live_title">ယနေ့ ဂျအ်ဖရီ ဝတ်ပြုချိန်များ</string>
+    <string name="next_prayer_live_label">နောက်လာမည့် ဝတ်ပြုချိန်</string>
+    <string name="hijri_pending_phase22">ဟီဂျရီ ပြက္ခဒိန် (အဆင့် ၂.၂ တွင် ထည့်သွင်းမည်)</string>
+
+    <string name="prayer_preset_leva_qum">ဂျအ်ဖရီ (လီဗာ အင်စတီကျု၊ ကွမ်း)</string>
+    <string name="prayer_preset_tehran">တီဟီရန် တက္ကသိုလ် ဘူမိရူပဗေဒ</string>
+    <string name="prayer_preset_custom">စိတ်ကြိုက် ဂျအ်ဖရီ ဒီဂရီများ</string>
+    <string name="prayer_asr_method_label">အဆွရ် တွက်ချက်နည်း</string>
+    <string name="prayer_asr_standard">စံသတ်မှတ်ချက် (၁ ဆ)</string>
+    <string name="prayer_asr_hanafi">ဟနဖီ (၂ ဆ)</string>
+    <string name="prayer_high_lat_label">မြင့်မားသော လတ္တီကျု စည်းမျဉ်း</string>
+    <string name="prayer_high_lat_angle">ဒီဂရီ အခြေခံ</string>
+    <string name="prayer_high_lat_middle">ညသန်းခေါင်</string>
+    <string name="prayer_high_lat_seventh">ည၏ ၇ ပုံ ၁ ပုံ</string>
+    <string name="prayer_high_lat_none">မူရင်း နက္ခတ္တအတိုင်း</string>
+    <string name="prayer_angles_summary">ဖဂျရ် %1$.1f° • မဂ်ရိဗ် %2$.1f° • အိရှာ %3$.1f°</string>
+    <string name="prayer_fajr_angle">ဖဂျရ် ဒီဂရီ: %1$.1f°</string>
+    <string name="prayer_maghrib_angle">မဂ်ရိဗ် ဒီဂရီ: %1$.1f°</string>
+    <string name="prayer_isha_angle">အိရှာ ဒီဂရီ: %1$.1f°</string>
+    <string name="prayer_dhuhr_offset">ဇိုဟိုရ် အချိန်ညှိ: %1$d မိနစ်</string>
+
+    <string name="prayer_mode_city">မြို့ ရွေးချယ်မှု</string>
+    <string name="prayer_mode_gps">စက် GPS</string>
+    <string name="prayer_change_city">မြို့ ရွေးချယ်ရန်</string>
+    <string name="prayer_use_gps">GPS သုံးရန်</string>
+    <string name="prayer_refresh_gps">GPS ပြန်ယူရန်</string>
+    <string name="prayer_calc_settings">တွက်ချက်မှုနှင့် အဇာန်</string>
+    <string name="prayer_city_search_hint">မြို့ သို့မဟုတ် နိုင်ငံ ရှာဖွေရန်</string>
+    <string name="prayer_gps_updating">GPS တည်နေရာ ရယူနေပါသည်…</string>
+    <string name="prayer_gps_permission_needed">GPS ဝတ်ပြုချိန်အတွက် တည်နေရာခွင့်ပြုချက် လိုအပ်ပါသည်။ ခွင့်ပြုချက်ပေးပါ သို့မဟုတ် မြို့ရွေးချယ်ပါ။</string>
+    <string name="prayer_gps_disabled">စက်၏ တည်နေရာဝန်ဆောင်မှု ပိတ်ထားပါသည်။ GPS ဖွင့်ပါ သို့မဟုတ် မြို့ရွေးချယ်ပါ။</string>
+    <string name="prayer_gps_unavailable">လက်ရှိတွင် အော့ဖ်လိုင်း GPS တည်နေရာ မရရှိနိုင်ပါ။ မြို့ရွေးချယ်ပါ သို့မဟုတ် ထပ်ကြိုးစားပါ။</string>
+    <string name="prayer_location_unavailable">တည်နေရာ အချက်အလက် မရရှိနိုင်ပါ။ မြို့ရွေးချယ်ပါ သို့မဟုတ် GPS ပြန်ယူပါ။</string>
+    <string name="prayer_polar_day">ဝင်ရိုးစွန်း နေအဆက်မပြတ် ထွန်းလင်းသည့်နေ့- နေထွက်/နေဝင် မရှိပါ။</string>
+    <string name="prayer_polar_night">ဝင်ရိုးစွန်း ညအဆက်မပြတ် ဖြစ်နေသည့်နေ့- နေထွက်/နေဝင် မရှိပါ။</string>
+    <string name="prayer_high_lat_applied">မြင့်မားသော လတ္တီကျုအတွက် ညအချိန်ပိုင်း ချိန်ညှိမှုကို အသုံးပြုထားပါသည်။</string>
+    <string name="prayer_unavailable_short">မရရှိနိုင်ပါ</string>
+    <string name="prayer_next_badge">နောက်လာမည်</string>
+    <string name="prayer_sunset_label">နေဝင်ချိန်</string>
+    <string name="prayer_midnight_label">ဂျအ်ဖရီ ညသန်းခေါင်</string>
+    <string name="prayer_offline_verified_note">%1$s (%2$s) အတွက် စက်ထဲတွင် အော့ဖ်လိုင်းတွက်ချက်ထားပါသည်။</string>
+
+    <string name="prayer_azan_audio_label">အဇာန် အသံသတိပေးချက်</string>
+    <string name="prayer_azan_tone_label">သတိပေးအသံ</string>
+    <string name="prayer_azan_tone_notification">စနစ် အသိပေးအသံ</string>
+    <string name="prayer_azan_tone_alarm">စနစ် နှိုးစက်အသံ</string>
+    <string name="prayer_azan_tone_silent">အသံတိတ် (စာသားသာ)</string>
+    <string name="prayer_azan_preview">အသံစမ်းသပ်ရန်</string>
+    <string name="prayer_azan_stop">ရပ်တန့်ရန်</string>
+    <string name="prayer_notif_title">%1$s ဝတ်ပြုချိန်</string>
+    <string name="prayer_notif_body">ယခု %1$s ဝတ်ပြုချိန် ရောက်ရှိပါပြီ။</string>
+    <string name="prayer_notif_body_with_loc">%2$s တွင် %1$s ဝတ်ပြုချိန် ရောက်ရှိပါပြီ။</string>
+
+    <string name="action_close">ပိတ်ရန်</string>
+    <string name="action_apply">အတည်ပြုရန်</string>
+    <string name="action_grant_permission">ခွင့်ပြုချက်ပေးရန်</string>
 </resources>

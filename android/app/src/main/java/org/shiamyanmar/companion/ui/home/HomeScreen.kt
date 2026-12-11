@@ -51,6 +51,9 @@ import org.shiamyanmar.companion.core.ui.DemoNoticeBanner
 import org.shiamyanmar.companion.core.ui.ModuleQuickTile
 import org.shiamyanmar.companion.core.ui.SectionHeader
 import org.shiamyanmar.companion.core.ui.SlateDashboardCard
+import org.shiamyanmar.companion.domain.model.PolarStatus
+import org.shiamyanmar.companion.domain.model.PrayerAvailabilityStatus
+import org.shiamyanmar.companion.ui.prayer.prayerNameRes
 
 @Composable
 fun HomeScreen(
@@ -62,6 +65,7 @@ fun HomeScreen(
     onNavigateToMafatih: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val schedule = uiState.prayerSchedule
 
     LazyColumn(
         modifier = Modifier
@@ -108,8 +112,8 @@ fun HomeScreen(
 
         item {
             DemoNoticeBanner(
-                title = stringResource(R.string.demo_banner_title),
-                body = stringResource(R.string.demo_banner_body)
+                title = stringResource(R.string.home_banner_title),
+                body = stringResource(R.string.home_banner_body)
             )
         }
 
@@ -122,14 +126,15 @@ fun HomeScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = stringResource(R.string.sample_hijri_date),
+                            text = stringResource(R.string.hijri_pending_phase22),
                             style = MaterialTheme.typography.titleMedium,
                             color = HighlightAmber,
                             fontWeight = FontWeight.SemiBold
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = stringResource(R.string.sample_gregorian_date),
+                            text = schedule?.formattedGregorianDate
+                                ?: stringResource(R.string.sample_gregorian_date),
                             style = MaterialTheme.typography.bodyMedium,
                             color = Color.White.copy(alpha = 0.85f)
                         )
@@ -154,34 +159,68 @@ fun HomeScreen(
                 HorizontalDivider(color = SlateBorder)
                 Spacer(modifier = Modifier.height(16.dp))
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column {
+                when (schedule?.availabilityStatus) {
+                    PrayerAvailabilityStatus.AVAILABLE -> {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column {
+                                Text(
+                                    text = stringResource(R.string.next_prayer_live_label),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = SlateMutedText
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = schedule.nextPrayer?.let { stringResource(prayerNameRes(it)) }
+                                        ?: stringResource(R.string.prayer_unavailable_short),
+                                    style = MaterialTheme.typography.headlineMedium,
+                                    color = Color.White
+                                )
+                            }
+                            Column(horizontalAlignment = Alignment.End) {
+                                Text(
+                                    text = schedule.nextPrayerFormattedTime ?: "--:--",
+                                    style = MaterialTheme.typography.titleLarge,
+                                    color = HighlightOrange,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    text = schedule.countdownText ?: "--:--:--",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = HighlightAmber
+                                )
+                            }
+                        }
+                    }
+
+                    PrayerAvailabilityStatus.UNAVAILABLE_GPS_PERMISSION -> {
                         Text(
-                            text = stringResource(R.string.next_prayer_label),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = SlateMutedText
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = stringResource(R.string.prayer_maghrib),
-                            style = MaterialTheme.typography.headlineMedium,
-                            color = Color.White
+                            text = stringResource(R.string.prayer_gps_permission_needed),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = HighlightAmber
                         )
                     }
-                    Column(horizontalAlignment = Alignment.End) {
+
+                    PrayerAvailabilityStatus.UNAVAILABLE_POLAR -> {
+                        val polarMsg = if (schedule.polarStatus == PolarStatus.POLAR_CONTINUOUS_DAY) {
+                            stringResource(R.string.prayer_polar_day)
+                        } else {
+                            stringResource(R.string.prayer_polar_night)
+                        }
                         Text(
-                            text = uiState.demoSnapshot.nextPrayerSampleTime,
-                            style = MaterialTheme.typography.titleLarge,
-                            color = HighlightOrange,
-                            fontWeight = FontWeight.Bold
+                            text = polarMsg,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = HighlightAmber
                         )
+                    }
+
+                    else -> {
                         Text(
-                            text = uiState.demoSnapshot.nextPrayerSampleCountdown,
-                            style = MaterialTheme.typography.labelMedium,
+                            text = stringResource(R.string.prayer_location_unavailable),
+                            style = MaterialTheme.typography.bodyMedium,
                             color = HighlightAmber
                         )
                     }
@@ -198,26 +237,18 @@ fun HomeScreen(
                             .padding(horizontal = 12.dp, vertical = 10.dp),
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        uiState.demoSnapshot.prayers.forEach { prayer ->
-                            val labelRes = when (prayer.id) {
-                                "fajr" -> R.string.prayer_fajr
-                                "sunrise" -> R.string.prayer_sunrise
-                                "dhuhr" -> R.string.prayer_dhuhr
-                                "asr" -> R.string.prayer_asr
-                                "maghrib" -> R.string.prayer_maghrib
-                                else -> R.string.prayer_isha
-                            }
+                        schedule?.entries.orEmpty().forEach { entry ->
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(
-                                    text = stringResource(labelRes),
+                                    text = stringResource(prayerNameRes(entry.prayer)),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = if (prayer.isNextSample) HighlightAmber else SlateMutedText
+                                    color = if (entry.isNext) HighlightAmber else SlateMutedText
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(
-                                    text = prayer.sampleTime,
+                                    text = entry.formattedTime ?: "--:--",
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = if (prayer.isNextSample) Color.White else Color.White.copy(alpha = 0.8f),
+                                    color = if (entry.isNext) Color.White else Color.White.copy(alpha = 0.8f),
                                     fontWeight = FontWeight.SemiBold
                                 )
                             }

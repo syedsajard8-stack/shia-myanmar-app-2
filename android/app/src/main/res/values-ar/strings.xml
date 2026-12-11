@@ -90,4 +90,64 @@
     <string name="theme_light">فاتح</string>
     <string name="theme_dark">داكن</string>
     <string name="back_action">رجوع</string>
+
+    <!-- Phase 2.1: Jafari Prayer Times Engine -->
+    <string name="home_banner_title">محرك أوقات الصلاة الجعفري</string>
+    <string name="home_banner_body">يتم حساب أوقات الصلاة والعد التنازلي دون اتصال وفق الفلك الجعفري. سيتم تفعيل التقويم الهجري والقبلة والقرآن والمفاتيح تباعاً.</string>
+    <string name="today_prayers_live_title">أوقات الصلاة الجعفرية لليوم</string>
+    <string name="next_prayer_live_label">الصلاة القادمة</string>
+    <string name="hijri_pending_phase22">التقويم الهجري (المرحلة ٢.٢)</string>
+
+    <string name="prayer_preset_leva_qum">الجعفري (معهد لواء قم)</string>
+    <string name="prayer_preset_tehran">جامعة طهران (الجيوفيزياء)</string>
+    <string name="prayer_preset_custom">زوايا جعفرية مخصصة</string>
+    <string name="prayer_asr_method_label">طريقة حساب العصر</string>
+    <string name="prayer_asr_standard">القياسي (مثل الظل)</string>
+    <string name="prayer_asr_hanafi">الحنفي (مثلا الظل)</string>
+    <string name="prayer_high_lat_label">قاعدة خطوط العرض العليا</string>
+    <string name="prayer_high_lat_angle">تقدير الزاوية</string>
+    <string name="prayer_high_lat_middle">منتصف الليل</string>
+    <string name="prayer_high_lat_seventh">سُبع الليل</string>
+    <string name="prayer_high_lat_none">فلكي صارم (بدون تقدير)</string>
+    <string name="prayer_angles_summary">الفجر %1$.1f° • المغرب %2$.1f° • العشاء %3$.1f°</string>
+    <string name="prayer_fajr_angle">زاوية الفجر: %1$.1f°</string>
+    <string name="prayer_maghrib_angle">زاوية المغرب: %1$.1f°</string>
+    <string name="prayer_isha_angle">زاوية العشاء: %1$.1f°</string>
+    <string name="prayer_dhuhr_offset">إزاحة الظهر: %1$d د</string>
+
+    <string name="prayer_mode_city">مدينة يدوية</string>
+    <string name="prayer_mode_gps">نظام GPS</string>
+    <string name="prayer_change_city">اختيار المدينة</string>
+    <string name="prayer_use_gps">استخدام GPS</string>
+    <string name="prayer_refresh_gps">تحديث GPS</string>
+    <string name="prayer_calc_settings">الحساب والأذان</string>
+    <string name="prayer_city_search_hint">ابحث عن مدينة أو دولة</string>
+    <string name="prayer_gps_updating">جاري تحديد موقع GPS…</string>
+    <string name="prayer_gps_permission_needed">إذن الموقع مطلوب لحساب أوقات الصلاة عبر GPS. امنح الإذن أو اختر مدينة يدوياً.</string>
+    <string name="prayer_gps_disabled">خدمات الموقع متوقفة. فعّل GPS أو اختر مدينة يدوياً.</string>
+    <string name="prayer_gps_unavailable">تعذر تحديد الموقع عبر GPS دون اتصال حالياً. اختر مدينة يدوياً أو أعد المحاولة.</string>
+    <string name="prayer_location_unavailable">بيانات الموقع غير متوفرة. اختر مدينة أو حدّث GPS.</string>
+    <string name="prayer_polar_day">نهار قطبي مستمر في هذا اليوم: لا يوجد شروق أو غروب فلكي.</string>
+    <string name="prayer_polar_night">ليل قطبي مستمر في هذا اليوم: لا يوجد شروق أو غروب فلكي.</string>
+    <string name="prayer_high_lat_applied">تم تطبيق تعديل خطوط العرض العليا على أوقات الشفق.</string>
+    <string name="prayer_unavailable_short">غير متاح</string>
+    <string name="prayer_next_badge">القادمة</string>
+    <string name="prayer_sunset_label">الغروب</string>
+    <string name="prayer_midnight_label">منتصف الليل الشرعي</string>
+    <string name="prayer_offline_verified_note">محسوب محلياً دون اتصال لـ %1$s (%2$s).</string>
+
+    <string name="prayer_azan_audio_label">تنبيه صوت الأذان</string>
+    <string name="prayer_azan_tone_label">نغمة التنبيه</string>
+    <string name="prayer_azan_tone_notification">نغمة الإشعارات</string>
+    <string name="prayer_azan_tone_alarm">نغمة المنبه</string>
+    <string name="prayer_azan_tone_silent">صامت (إشعار مرئي فقط)</string>
+    <string name="prayer_azan_preview">تجربة الصوت</string>
+    <string name="prayer_azan_stop">إيقاف الصوت</string>
+    <string name="prayer_notif_title">وقت صلاة %1$s</string>
+    <string name="prayer_notif_body">حان الآن وقت صلاة %1$s.</string>
+    <string name="prayer_notif_body_with_loc">حان الآن وقت صلاة %1$s في %2$s.</string>
+
+    <string name="action_close">إغلاق</string>
+    <string name="action_apply">تطبيق</string>
+    <string name="action_grant_permission">منح الإذن</string>
 </resources>

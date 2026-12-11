@@ -96,7 +96,7 @@ fun ShiaMyanmarNavHost(appContainer: AppContainer) {
                 val vm: HomeViewModel = viewModel(
                     factory = HomeViewModel.provideFactory(
                         appContainer.userPreferencesRepository,
-                        appContainer.demoFoundationRepository
+                        appContainer.prayerTimesRepository
                     )
                 )
                 HomeScreen(
@@ -120,7 +120,13 @@ fun ShiaMyanmarNavHost(appContainer: AppContainer) {
             }
 
             composable(AppDestination.PrayerTimes.route) {
-                val vm: PrayerTimesViewModel = viewModel()
+                val vm: PrayerTimesViewModel = viewModel(
+                    factory = PrayerTimesViewModel.provideFactory(
+                        appContainer.prayerTimesRepository,
+                        appContainer.userPreferencesRepository,
+                        appContainer.azanAudioPlayer
+                    )
+                )
                 PrayerTimesScreen(
                     viewModel = vm,
                     onBackClick = { navController.popBackStack() }
@@ -155,9 +161,15 @@ fun ShiaMyanmarNavHost(appContainer: AppContainer) {
 
             composable(AppDestination.Settings.route) {
                 val vm: SettingsViewModel = viewModel(
-                    factory = SettingsViewModel.provideFactory(appContainer.userPreferencesRepository)
+                    factory = SettingsViewModel.provideFactory(
+                        appContainer.userPreferencesRepository,
+                        appContainer.prayerTimesRepository
+                    )
                 )
-                SettingsScreen(viewModel = vm)
+                SettingsScreen(
+                    viewModel = vm,
+                    onOpenPrayerTimes = { navController.navigate(AppDestination.PrayerTimes.route) }
+                )
             }
         }
     }

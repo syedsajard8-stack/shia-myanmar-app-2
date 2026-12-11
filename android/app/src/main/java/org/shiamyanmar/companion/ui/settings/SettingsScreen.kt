@@ -1,5 +1,9 @@
 package org.shiamyanmar.companion.ui.settings
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -46,12 +50,20 @@ import org.shiamyanmar.companion.core.ui.ActionRowItem
 import org.shiamyanmar.companion.core.ui.SectionHeader
 import org.shiamyanmar.companion.core.ui.ShiaMyanmarTopBar
 import org.shiamyanmar.companion.domain.model.AppThemeMode
+import org.shiamyanmar.companion.domain.model.JafariMethodPreset
 
 @Composable
 fun SettingsScreen(
-    viewModel: SettingsViewModel
+    viewModel: SettingsViewModel,
+    onOpenPrayerTimes: () -> Unit = {}
 ) {
     val prefs by viewModel.preferences.collectAsStateWithLifecycle()
+
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { _ ->
+        viewModel.setNotificationsEnabled(true)
+    }
 
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -229,7 +241,13 @@ fun SettingsScreen(
                         }
                         Switch(
                             checked = prefs.notificationsEnabled,
-                            onCheckedChange = { viewModel.setNotificationsEnabled(it) }
+                            onCheckedChange = { enabled ->
+                                if (enabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                    notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                                } else {
+                                    viewModel.setNotificationsEnabled(enabled)
+                                }
+                            }
                         )
                     }
                 }
@@ -240,16 +258,28 @@ fun SettingsScreen(
                     title = stringResource(R.string.settings_location),
                     subtitle = prefs.preferredCity,
                     icon = Icons.Outlined.LocationOn,
-                    onClick = {}
+                    onClick = onOpenPrayerTimes
                 )
             }
 
             item {
+                val config = prefs.toPrayerCalculationConfig()
+                val presetName = when (config.preset) {
+                    JafariMethodPreset.LEVA_QUM -> stringResource(R.string.prayer_preset_leva_qum)
+                    JafariMethodPreset.TEHRAN -> stringResource(R.string.prayer_preset_tehran)
+                    JafariMethodPreset.CUSTOM -> stringResource(R.string.prayer_preset_custom)
+                }
+                val anglesSummary = stringResource(
+                    R.string.prayer_angles_summary,
+                    config.fajrAngle,
+                    config.maghribAngle,
+                    config.ishaAngle
+                )
                 ActionRowItem(
                     title = stringResource(R.string.settings_prayer_calc),
-                    subtitle = stringResource(R.string.settings_prayer_calc_sub),
+                    subtitle = "$presetName • $anglesSummary",
                     icon = Icons.Outlined.Schedule,
-                    onClick = {}
+                    onClick = onOpenPrayerTimes
                 )
             }
 

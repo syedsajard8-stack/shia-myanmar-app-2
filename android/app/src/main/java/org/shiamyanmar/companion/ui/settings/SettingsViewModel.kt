@@ -10,11 +10,13 @@ import kotlinx.coroutines.launch
 import org.shiamyanmar.companion.core.localization.AppLanguage
 import org.shiamyanmar.companion.core.localization.LocaleManager
 import org.shiamyanmar.companion.data.preferences.UserPreferencesRepository
+import org.shiamyanmar.companion.data.repository.PrayerTimesRepository
 import org.shiamyanmar.companion.domain.model.AppThemeMode
 import org.shiamyanmar.companion.domain.model.UserPreferences
 
 class SettingsViewModel(
-    private val preferencesRepository: UserPreferencesRepository
+    private val preferencesRepository: UserPreferencesRepository,
+    private val prayerTimesRepository: PrayerTimesRepository? = null
 ) : ViewModel() {
 
     val preferences: StateFlow<UserPreferences> = preferencesRepository.preferencesFlow
@@ -52,16 +54,18 @@ class SettingsViewModel(
     fun setNotificationsEnabled(enabled: Boolean) {
         viewModelScope.launch {
             preferencesRepository.setNotificationsEnabled(enabled)
+            prayerTimesRepository?.rescheduleNotificationsFromPreferences()
         }
     }
 
     companion object {
         fun provideFactory(
-            preferencesRepository: UserPreferencesRepository
+            preferencesRepository: UserPreferencesRepository,
+            prayerTimesRepository: PrayerTimesRepository? = null
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return SettingsViewModel(preferencesRepository) as T
+                return SettingsViewModel(preferencesRepository, prayerTimesRepository) as T
             }
         }
     }

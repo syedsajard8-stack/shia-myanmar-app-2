@@ -1,0 +1,73 @@
+name: Android Debug Build
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build, Test, and Lint Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK Platform 35 and Build Tools 35.0.0
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Generate and verify genuine Gradle 8.9 wrapper
+        working-directory: android
+        run: |
+          gradle wrapper --gradle-version 8.9
+          test -f gradle/wrapper/gradle-wrapper.jar
+          chmod +x gradlew
+
+      - name: Build Debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Run Unit Tests
+        working-directory: android
+        run: ./gradlew test --no-daemon
+
+      - name: Run Android Lint
+        working-directory: android
+        run: ./gradlew lint --no-daemon
+
+      - name: Verify Debug APK exists
+        working-directory: android
+        run: test -f app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload Debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: shia-myanmar-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Upload Lint Report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shia-myanmar-lint-report
+          path: android/app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore

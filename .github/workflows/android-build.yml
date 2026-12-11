@@ -68,15 +68,55 @@ jobs:
 
       - name: Build Debug APK
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p build-logs
+          set +e
+          ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee build-logs/assemble-debug.log
+          GRADLE_EXIT_CODE=$?
+          set -e
+          echo "Gradle assembleDebug exit code: $GRADLE_EXIT_CODE"
+          if [ "$GRADLE_EXIT_CODE" -ne 0 ]; then
+            echo "::error::Gradle assembleDebug failed with exit code $GRADLE_EXIT_CODE"
+          fi
+          exit "$GRADLE_EXIT_CODE"
 
       - name: Run Unit Tests
         working-directory: android
-        run: ./gradlew test --no-daemon
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p build-logs
+          set +e
+          ./gradlew test --no-daemon --stacktrace --info 2>&1 | tee build-logs/unit-tests.log
+          GRADLE_EXIT_CODE=$?
+          set -e
+          echo "Gradle test exit code: $GRADLE_EXIT_CODE"
+          if [ "$GRADLE_EXIT_CODE" -ne 0 ]; then
+            echo "::error::Gradle unit tests failed with exit code $GRADLE_EXIT_CODE"
+            if [ -d app/build/test-results ]; then
+              echo "=== JUnit XML Test Results ==="
+              find app/build/test-results -type f -name '*.xml' -print -exec cat {} +
+            fi
+          fi
+          exit "$GRADLE_EXIT_CODE"
 
       - name: Run Android Lint
         working-directory: android
-        run: ./gradlew lint --no-daemon
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p build-logs
+          set +e
+          ./gradlew lint --no-daemon --stacktrace 2>&1 | tee build-logs/lint.log
+          GRADLE_EXIT_CODE=$?
+          set -e
+          echo "Gradle lint exit code: $GRADLE_EXIT_CODE"
+          if [ "$GRADLE_EXIT_CODE" -ne 0 ]; then
+            echo "::error::Gradle lint failed with exit code $GRADLE_EXIT_CODE"
+          fi
+          exit "$GRADLE_EXIT_CODE"
 
       - name: Verify Debug APK exists
         working-directory: android
@@ -95,4 +135,28 @@ jobs:
         with:
           name: shia-myanmar-lint-report
           path: android/app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore
+
+      - name: Upload Unit Test HTML Reports artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shia-myanmar-unit-test-reports
+          path: android/app/build/reports/tests/
+          if-no-files-found: ignore
+
+      - name: Upload JUnit XML Test Results artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shia-myanmar-test-results
+          path: android/app/build/test-results/
+          if-no-files-found: ignore
+
+      - name: Upload Gradle Build Logs artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shia-myanmar-gradle-build-logs
+          path: android/build-logs/
           if-no-files-found: ignore
